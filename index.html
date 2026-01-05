@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSTILY - Luxury Redefined</title>
+    <meta name="description" content="The pinnacle of high-end fashion and lifestyle.">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.0/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r158/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@react-three/fiber@8.15.0/dist/index.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@react-three/drei@9.88.0/dist/index.umd.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #000; color: #fff; }
+        .gold { color: #FFD700; }
+        .bg-gold { background-color: #FFD700; }
+        .text-gold { color: #FFD700; }
+        .hero { height: 100vh; position: relative; overflow: hidden; }
+        .fade-in { animation: fadeIn 2s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        .scale-hover:hover { transform: scale(1.05); transition: transform 0.3s; }
+    </style>
+</head>
+<body class="dark">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-black bg-opacity-80 backdrop-blur-md z-10 fade-in">
+        <div class="container mx-auto flex justify-between items-center p-6">
+            <h1 class="text-2xl font-bold">MSTILY</h1>
+            <ul class="flex space-x-6">
+                <li><a href="#home" class="hover:text-gold transition">Home</a></li>
+                <li><a href="#products" class="hover:text-gold transition">Products</a></li>
+                <li><a href="#about" class="hover:text-gold transition">About</a></li>
+                <li><a href="#contact" class="hover:text-gold transition">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero flex items-center justify-center">
+        <div id="threejs-canvas" class="absolute inset-0"></div>
+        <div class="text-center z-10 fade-in">
+            <h1 class="text-6xl font-light mb-4">MSTILY</h1>
+            <p class="text-xl mb-8">Where Luxury Meets Innovation</p>
+            <button class="bg-gold text-black px-8 py-3 rounded-full hover:bg-yellow-500 transition">Explore</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 px-6 bg-gray-900">
+        <h2 class="text-4xl text-center mb-10">Featured Products</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <div class="bg-black p-6 rounded-lg shadow-lg scale-hover">
+                <img src="https://via.placeholder.com/300x300/FFD700/000?text=Luxury+Watch" alt="Luxury Watch" class="w-full mb-4 rounded">
+                <h3 class="text-xl mb-2">Luxury Watch</h3>
+                <p class="text-gold">$999</p>
+            </div>
+            <div class="bg-black p-6 rounded-lg shadow-lg scale-hover">
+                <img src="https://via.placeholder.com/300x300/FFD700/000?text=Designer+Bag" alt="Designer Bag" class="w-full mb-4 rounded">
+                <h3 class="text-xl mb-2">Designer Bag</h3>
+                <p class="text-gold">$2499</p>
+            </div>
+            <div class="bg-black p-6 rounded-lg shadow-lg scale-hover">
+                <img src="https://via.placeholder.com/300x300/FFD700/000?text=Exclusive+Jewelry" alt="Exclusive Jewelry" class="w-full mb-4 rounded">
+                <h3 class="text-xl mb-2">Exclusive Jewelry</h3>
+                <p class="text-gold">$4999</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl mb-10">About MSTILY</h2>
+            <p class="text-lg mb-6">MSTILY redefines luxury through innovation, craftsmanship, and exclusivity. Our curated collection blends timeless elegance with cutting-edge technology, ensuring every piece is a masterpiece.</p>
+            <p class="text-lg">Founded on principles of sustainability and ethical sourcing, we prioritize quality over quantity, delivering unparalleled experiences to discerning clients worldwide.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-gray-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl mb-10">Contact Us</h2>
+            <form class="space-y-6">
+                <input type="text" placeholder="Name" class="w-full p-4 bg-black border border-gray-700 rounded-lg focus:outline-none focus:border-gold">
+                <input type="email" placeholder="Email" class="w-full p-4 bg-black border border-gray-700 rounded-lg focus:outline-none focus:border-gold">
+                <textarea placeholder="Message" rows="5" class="w-full p-4 bg-black border border-gray-700 rounded-lg focus:outline-none focus:border-gold"></textarea>
+                <button type="submit" class="bg-gold text-black px-8 py-3 rounded-full hover:bg-yellow-500 transition">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-10 px-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2023 MSTILY. All rights reserved. | Ethical Sourcing | Sustainability Reports</p>
+            <div class="flex justify-center space-x-6 mt-4">
+                <a href="#" class="hover:text-gold">Facebook</a>
+                <a href="#" class="hover:text-gold">Instagram</a>
+                <a href="#" class="hover:text-gold">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Three.js 3D Sphere in Hero
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('threejs-canvas').appendChild(renderer.domElement);
+
+        const geometry = new THREE.SphereGeometry(1, 100, 100);
+        const material = new THREE.MeshStandardMaterial({ color: 0xFFD700 });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        const ambientLight = new THREE.AmbientLight(0x404040, 0.5);
+        scene.add(ambientLight);
+        const pointLight = new THREE.PointLight(0xffffff, 1);
+        pointLight.position.set(10, 10, 10);
+        scene.add(pointLight);
+
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            sphere.rotation.x += 0.01;
+            sphere.rotation.y += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+                  </html>
